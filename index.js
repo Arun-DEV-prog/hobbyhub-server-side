@@ -70,6 +70,16 @@ app.get('/groups', async (req, res) => {
   res.send(groups);
 });
 
+app.put('/allgroups/:id',async(req,res)=>{
+     const id=req.params.id;
+     const filter={_id: new ObjectId(id)};
+     const updatedGroups=req.body;
+     const updateDoc={
+         $set: updatedGroups
+     }
+   const result=await hobbyCreatGroup.updateOne(filter,updateDoc)
+   res.send(result)
+})
 // DELETE /groups/:id
 app.delete('/groups/:id', async (req, res) => {
   const id = req.params.id;
